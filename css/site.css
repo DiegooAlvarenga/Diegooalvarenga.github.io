@@ -607,7 +607,7 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 
 /* HOME-DARK: hero opens on the football photo, then fades into the original white hero */
 .hero{position:relative;isolation:isolate}
-.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/aud-players.jpg") center 30%/cover no-repeat;animation:heroOut .64s ease .35s forwards}
+.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/hero-football.jpg") center 40%/cover no-repeat;animation:heroOut .64s ease .35s forwards}
 .hero h1{animation:heroInk .64s ease .35s backwards}
 .hero .deck{animation:heroSoft .64s ease .35s backwards}
 .hero .btn-line{animation:heroBtn .64s ease .35s backwards}
@@ -668,3 +668,16 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
   .fgrid .fcard:nth-child(n+2){border-top:1px solid var(--rule)!important}
 }
 /* /FEATURES-OPEN */
+/* NEXT-HOVER: whole Up next bar reacts on hover; larger bare arrow */
+.next.slab,.dark-page .next.slab{transition:background-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.next b{transition:transform .25s ease}
+.next .label{transition:color .25s ease}
+.next svg,.next a svg{width:64px;height:64px;padding:0;border-radius:0;background:none;color:#fff;stroke-width:1.6;transition:transform .25s ease}
+.next.slab:hover,.dark-page .next.slab:hover{background:var(--blue);box-shadow:0 24px 48px -24px rgba(69,99,255,.7);transform:translateY(-2px)}
+.next.slab:hover .label{color:#fff}
+.next.slab:hover b{transform:translateX(8px)}
+.next.slab:hover svg{transform:translateX(10px)}
+.next a:focus-visible{outline:3px solid var(--blue-hi);outline-offset:4px;border-radius:var(--r-lg)}
+@media(max-width:560px){.next svg,.next a svg{width:44px;height:44px}}
+@media(hover:none){.next.slab:hover{transform:none}}
+/* /NEXT-HOVER */
