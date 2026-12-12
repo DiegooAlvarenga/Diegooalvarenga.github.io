@@ -604,3 +604,15 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .next>a,.next a{max-width:none;margin:0;padding:36px max(24px,4vw)}
 .dark-page .next.slab{box-shadow:inset 0 0 0 1px var(--black-rule)}
 .how.slab{margin:var(--inset) var(--inset) 0!important;border-radius:var(--r-lg);overflow:hidden}.drive{border-radius:var(--r);border-inline:1px solid var(--black-rule)}
+/* HERO-SENSOR-GRID: dot grid with a few blue sensor dots lighting up */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(17,18,20,.22) 1.4px,transparent 1.6px);background-size:26px 26px;background-position:13px 13px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 45%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 75% 70% at 50% 45%,#000 30%,transparent 85%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:
+ radial-gradient(circle at calc(13px + 26px*6) calc(13px + 26px*4),rgba(69,99,255,.95) 3px,rgba(69,99,255,.25) 6px,transparent 14px),
+ radial-gradient(circle at calc(13px + 26px*22) calc(13px + 26px*2),rgba(69,99,255,.95) 3px,rgba(69,99,255,.25) 6px,transparent 14px),
+ radial-gradient(circle at calc(13px + 26px*40) calc(13px + 26px*9),rgba(69,99,255,.95) 3px,rgba(69,99,255,.25) 6px,transparent 14px),
+ radial-gradient(circle at calc(13px + 26px*3) calc(13px + 26px*19),rgba(69,99,255,.95) 3px,rgba(69,99,255,.25) 6px,transparent 14px),
+ radial-gradient(circle at calc(13px + 26px*50) calc(13px + 26px*21),rgba(69,99,255,.95) 3px,rgba(69,99,255,.25) 6px,transparent 14px);
+ animation:sensorPulse 4.8s ease-in-out infinite}
+@keyframes sensorPulse{0%,100%{opacity:.25}50%{opacity:1}}
+/* /HERO-SENSOR-GRID */
