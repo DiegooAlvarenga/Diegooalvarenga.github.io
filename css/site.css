@@ -648,3 +648,23 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .nav.solid .menu-btn{color:#fff;border-color:#fff}
 @media(max-width:1120px){.nav.solid .nav-links{background:var(--black);border-color:var(--black-rule)}.nav.solid .nav-links>a{border-color:var(--black-rule)}.nav.solid .menu-soc a{color:#fff}}
 /* /NAV-SCROLL */
+/* FEATURES-OPEN: hardware features without boxes, light dividing lines */
+.fgrid{gap:0}
+.fgrid .fcard{background:none;border:0;border-radius:0;box-shadow:none;transform:none;padding:26px 28px}
+.fgrid .fcard:hover{box-shadow:none;transform:none}
+.fgrid .fcard:nth-child(n+5){border-top:1px solid var(--rule)}
+.fgrid .fcard:not(:nth-child(4n+1)){border-left:1px solid var(--rule)}
+.fgrid .fcard:nth-child(4n+1){padding-left:0}
+.fgrid .fcard:nth-child(4n){padding-right:0}
+@media(max-width:1000px){
+  .fgrid .fcard{border:0!important;padding:24px 24px!important}
+  .fgrid .fcard:nth-child(n+3){border-top:1px solid var(--rule)!important}
+  .fgrid .fcard:nth-child(2n){border-left:1px solid var(--rule)!important;padding-right:0!important}
+  .fgrid .fcard:nth-child(2n+1){padding-left:0!important}
+}
+@media(max-width:560px){
+  .fgrid{gap:0!important}
+  .fgrid .fcard,.fgrid .fcard:nth-child(n),.fgrid .fcard:nth-child(2n),.fgrid .fcard:nth-child(2n+1),.fgrid .fcard:nth-child(n+3){border:0!important;padding:22px 0!important}
+  .fgrid .fcard:nth-child(n+2){border-top:1px solid var(--rule)!important}
+}
+/* /FEATURES-OPEN */
