@@ -607,7 +607,7 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 
 /* REVEAL: hero starts as a dark football scene and eases into its real colors; top bar eases from reversed colors */
 .hero{position:relative;isolation:isolate}
-.hero .reveal{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(rgba(14,15,17,.78),rgba(14,15,17,.9)),url("../images/aud-players.jpg") center/cover no-repeat;animation:revealOut 1.9s ease .5s forwards}
+.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(14,15,17,.78),rgba(14,15,17,.9)),url("../images/aud-players.jpg") center/cover no-repeat;animation:revealOut 1.9s ease .5s forwards}
 @keyframes revealOut{to{opacity:0;visibility:hidden}}
 .hero .hero-grid,body:has(.hero .reveal) .nav{animation:revealInvert 1.6s ease .5s both}
 @keyframes revealInvert{from{filter:invert(1) hue-rotate(-22deg) saturate(1.4)}to{filter:none}}
