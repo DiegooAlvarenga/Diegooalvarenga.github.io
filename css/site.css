@@ -605,10 +605,11 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .dark-page .next.slab{box-shadow:inset 0 0 0 1px var(--black-rule)}
 .how.slab{margin:var(--inset) var(--inset) 0!important;border-radius:var(--r-lg);overflow:hidden}.drive{border-radius:var(--r);border-inline:1px solid var(--black-rule)}
 
-/* REVEAL: dark football scene that fades away into the page */
-.reveal{position:fixed;inset:0;z-index:200;pointer-events:none;background:linear-gradient(rgba(14,15,17,.78),rgba(14,15,17,.9)),url("../images/aud-players.jpg") center/cover no-repeat;animation:revealOut 1.9s ease .5s forwards}
+/* REVEAL: hero starts as a dark football scene and eases into its real colors; top bar eases from reversed colors */
+.hero{position:relative;isolation:isolate}
+.hero .reveal{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(rgba(14,15,17,.78),rgba(14,15,17,.9)),url("../images/aud-players.jpg") center/cover no-repeat;animation:revealOut 1.9s ease .5s forwards}
 @keyframes revealOut{to{opacity:0;visibility:hidden}}
-.reveal+.hero,.reveal~*{animation:revealInvert 1.6s ease .5s both}
+.hero .hero-grid,body:has(.hero .reveal) .nav{animation:revealInvert 1.6s ease .5s both}
 @keyframes revealInvert{from{filter:invert(1) hue-rotate(180deg)}to{filter:none}}
-@media(prefers-reduced-motion:reduce){.reveal{display:none}.reveal~*{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero .reveal{display:none}.hero .hero-grid,body:has(.hero .reveal) .nav{animation:none}}
 /* /REVEAL */
