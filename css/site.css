@@ -604,14 +604,3 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .next>a,.next a{max-width:none;margin:0;padding:36px max(24px,4vw)}
 .dark-page .next.slab{box-shadow:inset 0 0 0 1px var(--black-rule)}
 .how.slab{margin:var(--inset) var(--inset) 0!important;border-radius:var(--r-lg);overflow:hidden}.drive{border-radius:var(--r);border-inline:1px solid var(--black-rule)}
-/* HERO-PULSE: blue impact waveform sweeping behind the headline */
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.hero-pulse{position:absolute;left:0;right:0;top:18%;width:100%;height:46%;z-index:-1;pointer-events:none}
-.hero-pulse path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.hero-pulse .p1{stroke:#4563ff;stroke-width:4;opacity:.35;stroke-dasharray:2600;stroke-dashoffset:2600;animation:pulseDraw 6s cubic-bezier(.6,.1,.3,1) infinite}
-.hero-pulse .p2{stroke:#4563ff;stroke-width:18;opacity:.06}
-.hero-pulse .pk{fill:#fff;stroke:#4563ff;stroke-width:4;opacity:0;animation:pkPop 6s ease infinite}
-@keyframes pkPop{0%,30%{opacity:0}38%,85%{opacity:.6}100%{opacity:0}}
-@keyframes pulseDraw{0%{stroke-dashoffset:2600;opacity:0}8%{opacity:.4}55%{stroke-dashoffset:0;opacity:.4}85%{opacity:.4}100%{stroke-dashoffset:0;opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero-pulse .p1{animation:none;stroke-dashoffset:0}}
-/* /HERO-PULSE */
