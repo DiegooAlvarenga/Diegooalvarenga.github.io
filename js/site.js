@@ -161,3 +161,11 @@ if (form) form.addEventListener('submit', async e => {
   }
 });
 }
+
+/* light / dark mode switch, remembered between visits */
+const themeBtn = document.getElementById('themeBtn');
+if (themeBtn) {
+  const sync = () => { const d = document.documentElement.classList.contains('dark'); themeBtn.setAttribute('aria-pressed', d); themeBtn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
+  sync();
+  themeBtn.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ng-theme', d ? 'dark' : 'light'); } catch (e) {} sync(); });
+}
