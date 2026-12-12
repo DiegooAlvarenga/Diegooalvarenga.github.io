@@ -607,7 +607,7 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 
 /* HOME-DARK: hero opens on the football photo, then fades into the original white hero */
 .hero{position:relative;isolation:isolate}
-.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/hero-football.jpg");background-position:center 35%;background-size:cover;background-repeat:no-repeat;animation:heroOut .64s ease .35s forwards}
+.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/hero-1.jpg");background-position:center 35%;background-size:cover;background-repeat:no-repeat;animation:heroOut .64s ease .35s forwards}
 .hero h1{animation:heroInk .64s ease .35s backwards}
 .hero .deck{animation:heroSoft .64s ease .35s backwards}
 .hero .btn-line{animation:heroBtn .64s ease .35s backwards}
