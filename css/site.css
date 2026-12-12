@@ -607,7 +607,7 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 
 /* HOME-DARK: hero opens on the football photo, then fades into the original white hero */
 .hero{position:relative;isolation:isolate}
-.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/hero-football.jpg") center 40%/cover no-repeat;animation:heroOut .64s ease .35s forwards}
+.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/hero-football.jpg");background-position:center 35%;background-size:cover;background-repeat:no-repeat;animation:heroOut .64s ease .35s forwards}
 .hero h1{animation:heroInk .64s ease .35s backwards}
 .hero .deck{animation:heroSoft .64s ease .35s backwards}
 .hero .btn-line{animation:heroBtn .64s ease .35s backwards}
@@ -681,3 +681,5 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 @media(max-width:560px){.next svg,.next a svg{width:44px;height:44px}}
 @media(hover:none){.next.slab:hover{transform:none}}
 /* /NEXT-HOVER */
+.next svg.arr,.next a svg.arr{width:72px;height:54px;fill:currentColor;stroke:none}
+@media(max-width:560px){.next svg.arr,.next a svg.arr{width:48px;height:36px}}

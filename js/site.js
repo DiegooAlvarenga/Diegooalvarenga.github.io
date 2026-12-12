@@ -161,3 +161,5 @@ if (form) form.addEventListener('submit', async e => {
   }
 });
 }
+// Overview: credit the opening photo that was picked at random
+(function(){var c=document.getElementById('heroCredit');if(c&&window.NG_HERO_CREDIT){c.textContent=' Overview opening photo: '+window.NG_HERO_CREDIT+' (photographer to be confirmed).';c.hidden=false;}})();
