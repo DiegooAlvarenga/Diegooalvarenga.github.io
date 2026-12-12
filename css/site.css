@@ -604,3 +604,13 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .next>a,.next a{max-width:none;margin:0;padding:36px max(24px,4vw)}
 .dark-page .next.slab{box-shadow:inset 0 0 0 1px var(--black-rule)}
 .how.slab{margin:var(--inset) var(--inset) 0!important;border-radius:var(--r-lg);overflow:hidden}.drive{border-radius:var(--r);border-inline:1px solid var(--black-rule)}
+/* HERO-DARK-STADIUM */
+.hero{position:relative;isolation:isolate;background:var(--black);color:#fff;margin:var(--inset) var(--inset) 0;border-radius:var(--r-lg);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../images/how-stadium.jpg") center 62%/cover no-repeat;opacity:.45}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.6) 55%,rgba(14,15,17,.35) 100%)}
+.hero h1{color:#fff}.hero h1 span+span{color:#5B76FF}
+.hero .deck{color:#D5D7DC}
+.hero .btn-line{background:transparent;color:#fff;border-color:#fff}.hero .btn-line:hover{background:#fff;color:var(--ink)}
+.hero .showcase{box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero .box{color:var(--ink)}
+/* /HERO-DARK-STADIUM */
