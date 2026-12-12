@@ -607,15 +607,30 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 
 /* HOME-DARK: hero opens on the football photo, then fades into the original white hero */
 .hero{position:relative;isolation:isolate}
-.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/aud-players.jpg") center 30%/cover no-repeat;animation:heroOut 1.4s ease 1.1s forwards}
-.hero h1{animation:heroInk 1.4s ease 1.1s backwards}
-.hero .deck{animation:heroSoft 1.4s ease 1.1s backwards}
-.hero .btn-line{animation:heroBtn 1.4s ease 1.1s backwards}
+.hero .reveal{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.72) 55%,rgba(14,15,17,.55) 100%),url("../images/aud-players.jpg") center 30%/cover no-repeat;animation:heroOut 1s ease .35s forwards}
+.hero h1{animation:heroInk 1s ease .35s backwards}
+.hero .deck{animation:heroSoft 1s ease .35s backwards}
+.hero .btn-line{animation:heroBtn 1s ease .35s backwards}
 @keyframes heroOut{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes heroInk{from{color:#fff}to{color:var(--ink)}}
 @keyframes heroSoft{from{color:#D5D7DC}to{color:var(--soft)}}
 @keyframes heroBtn{from{background:transparent;color:#fff;border-color:#fff}to{background:#fff;color:var(--ink);border-color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){.hero .reveal{display:none}.hero h1,.hero .deck,.hero .btn-line{animation:none}}
+/* top bar on the overview starts black and fades with the hero */
+.home-nav .nav{animation:navOut 1s ease .35s backwards}
+.home-nav .nav-links>a:not(.nav-demo){animation:navTxt 1s ease .35s backwards}
+.home-nav .nav-links>a[aria-current=page]{animation:none}
+.home-nav .nav-links>a.nav-demo{animation:navDemo 1s ease .35s backwards}
+.home-nav .menu-btn{animation:navBtn 1s ease .35s backwards}
+.home-nav .brand .logo-d{animation:logoOut 1s ease .35s backwards}
+.home-nav .brand .logo-l{animation:logoIn 1s ease .35s backwards}
+@keyframes navOut{from{background:var(--black);border-color:var(--black-rule)}}
+@keyframes navTxt{from{color:#fff}}
+@keyframes navBtn{from{color:#fff;border-color:#fff}}
+@keyframes navDemo{from{background:#fff;color:var(--ink);border-color:#fff}}
+@keyframes logoOut{from{opacity:1}to{opacity:0}}
+@keyframes logoIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.home-nav .nav,.home-nav .nav *{animation:none!important}}
 /* /HOME-DARK */
 
 /* NAV-SCROLL: top bar fades to black with white text once you scroll (every page) */
