@@ -683,3 +683,8 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 /* /NEXT-HOVER */
 .next svg.arr,.next a svg.arr{width:72px;height:54px;fill:currentColor;stroke:none}
 @media(max-width:560px){.next svg.arr,.next a svg.arr{width:48px;height:36px}}
+/* PTOP-FADE: quick fade-up of each inner page's heading */
+.ptop h1{animation:ptopUp .45s cubic-bezier(.2,.7,.2,1) both}
+.ptop .deck{animation:ptopUp .45s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes ptopUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ptop h1,.ptop .deck{animation:none}}
