@@ -610,6 +610,6 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .hero .reveal{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(rgba(14,15,17,.78),rgba(14,15,17,.9)),url("../images/aud-players.jpg") center/cover no-repeat;animation:revealOut 1.9s ease .5s forwards}
 @keyframes revealOut{to{opacity:0;visibility:hidden}}
 .hero .hero-grid,body:has(.hero .reveal) .nav{animation:revealInvert 1.6s ease .5s both}
-@keyframes revealInvert{from{filter:invert(1) hue-rotate(180deg)}to{filter:none}}
+@keyframes revealInvert{from{filter:invert(1) hue-rotate(-22deg) saturate(1.4)}to{filter:none}}
 @media(prefers-reduced-motion:reduce){.hero .reveal{display:none}.hero .hero-grid,body:has(.hero .reveal) .nav{animation:none}}
 /* /REVEAL */
