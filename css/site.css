@@ -688,3 +688,19 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .ptop .deck{animation:ptopUp .45s cubic-bezier(.2,.7,.2,1) .08s both}
 @keyframes ptopUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ptop h1,.ptop .deck{animation:none}}
+/* H3D: interactive 3D helmet on the hardware page */
+.h3d-tog{display:none}
+.encl.h3d-on .h3d-tog{display:flex;position:absolute;top:14px;left:14px;z-index:4;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px}
+.h3d-tog button{border:0;background:none;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:8px 12px;border-radius:999px;cursor:pointer}
+.h3d-tog button[aria-pressed=true]{background:var(--ink);color:#fff}
+.h3d{position:absolute;left:0;right:0;top:0;bottom:100px;z-index:3;background:var(--paper);cursor:grab;touch-action:pan-y}
+.h3d:active{cursor:grabbing}
+.h3d canvas{display:block;width:100%!important;height:100%!important}
+.h3d.off{display:none}
+.h3d-pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#fff;border-radius:999px;padding:7px 11px 7px 7px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);pointer-events:none;margin:-14px 0 0 -12px;transition:opacity .25s;will-change:transform}
+.h3d-pin i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(69,99,255,.22);flex:none}
+.h3d-pin.hide{opacity:0}
+.h3d-hint{position:absolute;right:14px;bottom:12px;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);pointer-events:none;transition:opacity .4s}
+.h3d.touched .h3d-hint{opacity:0}
+@media(max-width:560px){.h3d-pin{font-size:10px}}
+/* /H3D */

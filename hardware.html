@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="fonts/druk-wide.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="css/site.css?v=ce9a7151"/>
+<link rel="stylesheet" href="css/site.css?v=206cc5fb"/>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -54,6 +54,12 @@
       <div class="encl">
         <!-- Drop a photo of the enclosure into images/ as enclosure.jpg and it replaces this drawing automatically -->
         <img src="images/enclosure.png" alt="A football helmet with the black NeuroGuard enclosure mounted on it" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16px 16px 112px;z-index:1;background:var(--paper)"/>
+        <div class="h3d" id="h3d" data-logo="logo.png" data-logo-dark="logo-light.png" role="img" aria-label="3D model of the helmet with the NeuroGuard enclosure on the back. Drag to spin it.">
+          <span class="h3d-pin" data-pin="encl"><i></i>NeuroGuard unit</span>
+          <span class="h3d-pin" data-pin="fsr"><i></i>Force sensors, 4 sides</span>
+          <span class="h3d-hint">Drag to spin</span>
+        </div>
+        <div class="h3d-tog" role="group" aria-label="View"><button type="button" data-v="3d" aria-pressed="true">3D model</button><button type="button" data-v="photo" aria-pressed="false">Photo</button></div>
         <svg viewBox="0 0 600 440" role="img" aria-label="Diagram of the NeuroGuard enclosure on the back of a helmet">
           <rect width="600" height="440" fill="#F7F7F4"/>
           <path d="M80 360 C80 170 190 70 330 70 C470 70 540 170 540 300 L540 360 Z" fill="#FFFFFF" stroke="#C9CBD0" stroke-width="3"/>
@@ -74,6 +80,7 @@
           <g font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="700" fill="#6A6D74"><text x="250" y="420" text-anchor="middle">MCU</text><text x="310" y="420" text-anchor="middle">IMU</text><text x="370" y="420" text-anchor="middle">BUZZER</text></g>
         </svg>
         <div class="encl-cap"><b>3D-printed PLA enclosure</b>Detachable for maintenance and charging, with cushioning around the circuitry for high-impact play.</div>
+        <script type="module" src="js/helmet3d.js?v=7ad3b899"></script>
       </div>
       <ul class="layers">
         <li class="il"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M8 18v-3a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Ergonomic rear enclosure</h3><p>A 3D-printed PLA housing shaped around the helmet's backside so it sits flush and out of the way.</p></div></li>
@@ -165,6 +172,6 @@
     <p class="credits">Product and parts photos: NeuroGuard team; XIAO ESP32-S3 image: Seeed Studio via the Zephyr Project docs. The problem: Morgan Cox tackles Josh Cribbs, Sept. 27, 2012 (AP Photo/Nick Wass, via Alamy). Coaches: Steven Terrell assisted off the field, Oct. 8, 2017 (Shutterstock Editorial). Parents: cheerleaders and spectators at a high school game (Coach &amp; Athletic Director, 2017). Players: Odell Beckham Jr.'s one-handed catch, Nov. 23, 2014 (Al Bello/Getty Images).<span id="heroCredit" hidden></span> Other photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
   </div>
 </footer>
-<script src="js/site.js?v=ce9a7151"></script>
+<script src="js/site.js?v=206cc5fb"></script>
 </body>
 </html>
