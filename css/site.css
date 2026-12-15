@@ -703,3 +703,15 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 /* science metrics on phones: stack the unit under the heading so it can't overflow */
 @media(max-width:560px){.metric-top{flex-direction:column;align-items:flex-start;gap:2px}.metric .il>div,.metric>div{min-width:0}}
 .spec-nav a{padding-inline:18px}
+/* JB-ONE: the overview join band is one big link, like Up next */
+a.joinband.jb-one{display:block;color:#fff;transition:background-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.jb-one .join-cta{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.jb-one h2{transition:transform .25s ease}
+.jb-one .arr{flex:none;width:88px;height:66px;fill:currentColor;transition:transform .25s ease}
+a.joinband.jb-one:hover{background:var(--black);box-shadow:0 24px 48px -24px rgba(0,0,0,.6);transform:translateY(-2px)}
+a.joinband.jb-one:hover h2{transform:translateX(8px)}
+a.joinband.jb-one:hover .arr{transform:translateX(12px)}
+a.joinband.jb-one:focus-visible{outline:3px solid var(--blue-hi);outline-offset:4px}
+@media(max-width:560px){.jb-one .arr{width:52px;height:39px}.jb-one .join-cta{gap:16px}}
+@media(hover:none){a.joinband.jb-one:hover{transform:none}}
+/* /JB-ONE */
