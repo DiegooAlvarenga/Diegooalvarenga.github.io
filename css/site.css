@@ -694,3 +694,12 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 @media(max-width:1120px){.mbar{border-radius:999px}.mbar a{border-radius:999px}}
 .mbar,.mbar a{border-radius:999px}
 /* /PILLS */
+/* PILLS 2: the rest of the button-like links on every page */
+.spec-nav a,.skip{border-radius:999px}
+.sic{border-radius:50%}
+.foot ul a{border-radius:999px}
+/* join band: buttons centred vertically in the blue box */
+.join-cta{align-items:center}
+/* science metrics on phones: stack the unit under the heading so it can't overflow */
+@media(max-width:560px){.metric-top{flex-direction:column;align-items:flex-start;gap:2px}.metric .il>div,.metric>div{min-width:0}}
+.spec-nav a{padding-inline:18px}
