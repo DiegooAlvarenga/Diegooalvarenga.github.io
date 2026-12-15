@@ -715,3 +715,5 @@ a.joinband.jb-one:focus-visible{outline:3px solid var(--blue-hi);outline-offset:
 @media(max-width:560px){.jb-one .arr{width:52px;height:39px}.jb-one .join-cta{gap:16px}}
 @media(hover:none){a.joinband.jb-one:hover{transform:none}}
 /* /JB-ONE */
+/* logo hover grows from its centre, not its left edge */
+.brand img,.brand .logo-l,.brand .logo-d{transform-origin:center center}
