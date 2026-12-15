@@ -1,12 +1,11 @@
-// NeuroGuard hero: Gaussian-splat scan of the real helmet, drag to spin.
-// Bundled with three.js and Spark (sparkjs.dev) to js/helmet-splat.js by esbuild.
+// NeuroGuard hero: textured 3D scan of the real helmet (KIRI mesh, cleaned and decimated), drag to spin.
+// The back shell and the black PLA enclosure were rebuilt from the rear photo.
+// Bundled with three.js to js/helmet-3d.js by esbuild. The model is already helmet-centred
+// (up = +Y, facemask toward +Z), so no extra transform is needed.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { SplatMesh, SparkRenderer } from '@sparkjsdev/spark';
-
-// Maps the scan's own coordinates to a helmet-centred frame (up = +Y, facemask toward +Z).
-// Rows: right, up, forward. Measured from the table plane the helmet was scanned on.
-const FRAME = __FRAME__;
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const fig = document.querySelector('.showcase[data-splat]');
 if (fig) start(fig);
@@ -22,33 +21,40 @@ function start(fig) {
   host.className = 'splat';
   fig.appendChild(host);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
-  const spark = new SparkRenderer({ renderer });
-  scene.add(spark);
+  // the scan's texture already holds the real lighting, so it is drawn unlit;
+  // only the printed enclosure (no texture) is lit
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-2, 5, -4); scene.add(key);
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const ready = loader.loadAsync(fig.dataset.splat).then((gltf) => {
+    const meshes = []; gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+    meshes.forEach((o) => {
+      const m = o.material;
+      if (!m.map) {
+        o.material = new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.55, metalness: 0 });
+      } else if (m.name === 'patch') {
+        o.material = new THREE.MeshBasicMaterial({ map: m.map, side: THREE.FrontSide });
+        o.add(new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ color: 0x141414, side: THREE.BackSide })));
+      } else {
+        o.material = new THREE.MeshBasicMaterial({ map: m.map, side: THREE.DoubleSide });
+      }
+      m.dispose();
+    });
+    scene.add(gltf.scene);
+  });
 
-  const [e1, up, fw, off] = FRAME;
-  const m = new THREE.Matrix4().set(
-    e1[0], e1[1], e1[2], off[0],
-    up[0], up[1], up[2], off[1],
-    fw[0], fw[1], fw[2], off[2],
-    0, 0, 0, 1);
-  const mesh = new SplatMesh({ url: fig.dataset.splat });
-  mesh.matrixAutoUpdate = false;
-  mesh.matrix.copy(m);
-  scene.add(mesh);
-
-  // Camera: the scan is sharp from the front and sides, so keep the view in that range.
+  // Camera: free spin all the way round, limited above and below.
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0, 0);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.enablePan = false;
   controls.minDistance = 7.5; controls.maxDistance = 16;
-  // full 360 spin: the back and the enclosure are rebuilt, so every side holds up
   controls.minPolarAngle = 0.62; controls.maxPolarAngle = 1.68;
   controls.rotateSpeed = 0.7;
   const R0 = 10.5;
@@ -96,10 +102,10 @@ function start(fig) {
     requestAnimationFrame(step);
   }
 
-  mesh.initialized.then(() => {
-    // give the first frames time to sort, then swap the photo for the live scan
+  ready.then(() => {
+    // render a couple of frames first, then swap the photo for the live model
     let n = 0;
-    const reveal = () => { if (++n < 8) return requestAnimationFrame(reveal); fig.classList.add('splat-on'); };
+    const reveal = () => { if (++n < 3) return requestAnimationFrame(reveal); fig.classList.add('splat-on'); };
     requestAnimationFrame(reveal);
     loop();
   }).catch(() => host.remove());
