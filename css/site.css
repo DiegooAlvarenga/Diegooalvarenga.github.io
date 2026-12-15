@@ -688,3 +688,9 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .ptop .deck{animation:ptopUp .45s cubic-bezier(.2,.7,.2,1) .08s both}
 @keyframes ptopUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ptop h1,.ptop .deck{animation:none}}
+/* PILLS: every button is a pill */
+.btn,.nav .btn,.nav-links>a.nav-demo,.dark-page .nav-links>a.nav-demo,.soc,.foot a.soc{border-radius:999px}
+.menu-btn{border-radius:50%}
+@media(max-width:1120px){.mbar{border-radius:999px}.mbar a{border-radius:999px}}
+.mbar,.mbar a{border-radius:999px}
+/* /PILLS */
