@@ -6,7 +6,7 @@ import { SplatMesh, SparkRenderer } from '@sparkjsdev/spark';
 
 // Maps the scan's own coordinates to a helmet-centred frame (up = +Y, facemask toward +Z).
 // Rows: right, up, forward. Measured from the table plane the helmet was scanned on.
-const FRAME = [[-0.9998602, 0.0167172, 0.0001365], [-0.0167177, -0.9998269, -0.0081609], [0.0, -0.0081621, 0.9999667], [-0.63962, 2.3564694, 0.1434169]];
+const FRAME = __FRAME__;
 
 const fig = document.querySelector('.showcase[data-splat]');
 if (fig) start(fig);
@@ -48,7 +48,7 @@ function start(fig) {
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.enablePan = false;
   controls.minDistance = 7.5; controls.maxDistance = 16;
-  controls.minAzimuthAngle = -1.95; controls.maxAzimuthAngle = 1.95;
+  // full 360 spin: the back and the enclosure are rebuilt, so every side holds up
   controls.minPolarAngle = 0.62; controls.maxPolarAngle = 1.68;
   controls.rotateSpeed = 0.7;
   const R0 = 10.5;
