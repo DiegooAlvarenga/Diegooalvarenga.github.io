@@ -717,3 +717,10 @@ a.joinband.jb-one:focus-visible{outline:3px solid var(--blue-hi);outline-offset:
 /* /JB-ONE */
 /* logo hover grows from its centre, not its left edge */
 .brand img,.brand .logo-l,.brand .logo-d{transform-origin:center center}
+/* CENTRE-HOVER: no sideways slides; things grow evenly from their centre */
+.next a:hover svg,.next.slab:hover b,.next.slab:hover svg,a.joinband.jb-one:hover h2,a.joinband.jb-one:hover .arr{transform:none}
+.next.slab:hover,.dark-page .next.slab:hover,a.joinband.jb-one:hover{transform:scale(1.015);transform-origin:center center}
+.next.slab:hover svg,a.joinband.jb-one:hover .arr{transform:scale(1.12)}
+.tile:hover .go{transform:scale(1.1)}
+@media(hover:none){.next.slab:hover,a.joinband.jb-one:hover{transform:none}}
+/* /CENTRE-HOVER */
