@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="fonts/druk-wide.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="css/site.css?v=4fe5ecbc"/>
+<link rel="stylesheet" href="css/site.css?v=a79ca75c"/>
 </head>
 <body class="home-nav">
 <a class="skip" href="#top">Skip to content</a>
@@ -51,13 +51,15 @@
         <a href="demo.html" class="btn btn-line">Try the live demo</a>
       </div>
     </div>
-    <figure class="showcase">
+    <figure class="showcase" data-splat="models/helmet.spz?v=01e92842">
       <img src="images/helmet-front.jpg" alt="The NeuroGuard prototype installed in a football helmet"/>
+      <span class="splat-hint" aria-hidden="true">Drag to spin</span>
       <figcaption>Working prototype</figcaption>
       <span class="callout c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></i>Force sensors on 4 sides</span>
       <span class="callout c2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></i>6-axis motion sensor</span>
       <span class="callout c3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></i>Live to the sideline</span>
     </figure>
+    <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='js/helmet-splat.js?v=01e92842';document.body.appendChild(s);},250);});</script>
     <div class="box" aria-label="Simulated live impact readout">
       <div class="box-top"><span class="tag"><i></i>Live sensor feed · demo</span><span class="clock" aria-label="Game clock"><span id="lvQ">Q1</span><b id="lvClock">12:00</b></span></div>
       <div class="box-main">
@@ -196,6 +198,6 @@
     <p class="credits">Product and parts photos: NeuroGuard team; XIAO ESP32-S3 image: Seeed Studio via the Zephyr Project docs. The problem: Morgan Cox tackles Josh Cribbs, Sept. 27, 2012 (AP Photo/Nick Wass, via Alamy). Coaches: Steven Terrell assisted off the field, Oct. 8, 2017 (Shutterstock Editorial). Parents: cheerleaders and spectators at a high school game (Coach &amp; Athletic Director, 2017). Players: Odell Beckham Jr.'s one-handed catch, Nov. 23, 2014 (Al Bello/Getty Images).<span id="heroCredit" hidden></span> Other photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
   </div>
 </footer>
-<script src="js/site.js?v=4fe5ecbc"></script>
+<script src="js/site.js?v=a79ca75c"></script>
 </body>
 </html>
